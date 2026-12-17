@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Linkedin, Instagram, MessageCircle } from "lucide-react";
+import { Linkedin, Instagram, Mail, MessageCircle } from "lucide-react";
 
 import { CurrentYear } from "@/components/current-year";
 import { WHATSAPP_CONTACT_URL } from "@/lib/whatsapp";
 import { Reveal } from "@/components/reveal";
 
 const INSTAGRAM_URL = "https://www.instagram.com/macno.cl";
+const CONTACT_EMAIL = "equipo@macno.cl";
 
 const SOCIAL_CLASS =
   "flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-foreground ring-1 ring-white/10 transition-colors hover:bg-primary hover:text-primary-foreground hover:ring-primary";
@@ -66,6 +67,13 @@ export function Footer() {
                 <MessageCircle className="h-4 w-4" />
               </a>
             </div>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+            >
+              <Mail className="h-4 w-4" />
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
           {Object.entries(FOOTER_LINKS).map(([title, links]) => (

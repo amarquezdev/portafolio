@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     name: "Hago el trabajo",
-    description: "Te voy mostrando avances por WhatsApp.",
+    description: "Te mantengo al tanto de cada avance hasta la entrega.",
   },
   {
     name: "Entrego y medimos",
