@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono, Onest } from "next/font/google";
 import { Suspense } from "react";
+import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PageTransition } from "@/components/page-transition";
 import { NavigationTransition } from "@/components/navigation-transition";
@@ -61,6 +62,19 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
         </Suspense>
         <SpeedInsights />
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-P0S64482ZM"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-P0S64482ZM');
+          `}
+        </Script>
       </body>
     </html>
   );
