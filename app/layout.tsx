@@ -62,17 +62,45 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
         </Suspense>
         <SpeedInsights />
-        {/* Google Analytics 4 */}
+        {/* Google Analytics 4. Para no contar las visitas propias: abrir el sitio una vez con
+            ?analytics=off en cada navegador (?analytics=on lo revierte). Localhost nunca se cuenta. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-P0S64482ZM"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
+            (function () {
+              var off = /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname);
+              try {
+                var choice = new URLSearchParams(location.search).get('analytics');
+                if (choice === 'off') localStorage.setItem('analytics-off', '1');
+                if (choice === 'on') localStorage.removeItem('analytics-off');
+                if (localStorage.getItem('analytics-off') === '1') off = true;
+                if (choice === 'off') alert('Listo: tus visitas desde este navegador no se contarán.');
+                if (choice === 'on') alert('Listo: tus visitas desde este navegador se volverán a contar.');
+              } catch (e) {}
+              if (off) window['ga-disable-G-P0S64482ZM'] = true;
+            })();
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-P0S64482ZM');
+
+            // Evento click_whatsapp: ubicacion = parte del sitio, mensaje = texto con que se abre el chat
+            document.addEventListener('click', function (e) {
+              var link = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+              if (!link) return;
+              var section = link.closest('section');
+              var ubicacion = section ? section.id || 'portada'
+                : link.closest('footer') ? 'pie_de_pagina'
+                : link.closest('main') ? 'menu'
+                : 'boton_flotante';
+              gtag('event', 'click_whatsapp', {
+                ubicacion: ubicacion,
+                mensaje: (new URL(link.href).searchParams.get('text') || '').slice(0, 100)
+              });
+            }, true);
           `}
         </Script>
       </body>
